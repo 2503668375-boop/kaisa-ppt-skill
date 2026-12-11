@@ -1,8 +1,8 @@
 # 佳兆业通用汇报
 
-用佳兆业公司模板制作**可编辑 PowerPoint** 和**一张 A4 宋体简报**。适用于各业务板块和职能条线。当前版本 **v3.14**。
+用佳兆业公司模板制作**可编辑 PowerPoint** 和**一张 A4 宋体简报**。适用于各业务板块和职能条线。当前发布版本 **v4.1**，提供 **1.4 MB 干净标准橙色母版壳**与一键抽壳脚本（`init_deck.py`）、首尾页与页码核对脚本（`check_bookends.py`，支持跳过章节过渡页）、全稿自动体检脚本（`check_deck.py`），以及 Mac 导出 A4 一页纸的宋体字体配置。
 
-本版将关键事实、同口径差额和时间窗口纳入页首概括；全文去重时保留各页独立阅读需要的日期及细节。营销传播按当前节点对应原案的方向、具体选题、物料和媒体分工，正式页面去除过程备注及空泛小结。标准橙色沿用白底、橙色组件及中文封底，并核对封面署名和日期的留白。
+本版重点强化了商业视觉与高层决策表达：明确**宽表不裸奔**与六类佳兆业橙高阶商业组件，补齐地产高频王牌页型与官方真实图纸铁律；升级**小字眉题＋大字结论主标题**双轨与两档页首概论，新增营销/定价五场景三档改写对照表；审稿前默认仅交付可编辑 `.pptx` / `.docx`，清理 30 余项冗余文件后体积精简近半。
 
 ## 下载与安装
 
@@ -19,7 +19,7 @@
 <details>
 <summary>需要手动安装时</summary>
 
-[下载完整技能包（ZIP）](https://github.com/2503668375-boop/kaisa-ppt-skill/releases/download/v3.14/artifact-template-kaisa-ppt-v3.14.zip)。按所用工具的说明安装：[WorkBuddy 本地技能包](https://www.codebuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Skills-Market) · [Codex 个人技能目录](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills)。
+[下载 v4.1 已发布技能包（ZIP）](https://github.com/2503668375-boop/kaisa-ppt-skill/releases/download/v4.1/artifact-template-kaisa-ppt-v4.1.zip)。按所用工具的说明安装：[WorkBuddy 本地技能包](https://www.codebuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Skills-Market) · [Codex 个人技能目录](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills)。
 
 </details>
 
@@ -74,4 +74,4 @@
 
 按本次会议、原案和实际职责确定主读者，具体岗位沿用公司已有称谓。投资、酒店、文商旅及其他业务或职能都可使用。每页单独判断是否配图、图要讲什么、从哪里取得。标的现状可查尽调实图，酒店接待可用现场动线，文商旅方案可用场地总图或拟议布置。缺少合适实图时，按本页问题制作自然可信的场景、机制或方案示意。[受众与使用场合](artifact-template-kaisa-ppt/references/report-options.md) · [逐页配图方法](artifact-template-kaisa-ppt/references/composition-detail.md#业务配图)
 
-[技能入口](artifact-template-kaisa-ppt/SKILL.md)　·　[原生 PPT 模板](artifact-template-kaisa-ppt/references/sources.md)　·　[紧凑 Word 母版](artifact-template-kaisa-ppt/assets/one-page-report.docx?raw=true)　·　[经营汇报写法](artifact-template-kaisa-ppt/references/decision-and-marketing-brief.md)
+[技能入口](artifact-template-kaisa-ppt/SKILL.md)　·　[固定模板清单](artifact-template-kaisa-ppt/references/fixed-templates.md)　·　[紧凑 Word 母版](artifact-template-kaisa-ppt/assets/one-page-report.docx?raw=true)　·　[经营汇报写法](artifact-template-kaisa-ppt/references/decision-and-marketing-brief.md)

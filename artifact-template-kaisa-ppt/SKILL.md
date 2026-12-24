@@ -1,7 +1,7 @@
 ---
 name: artifact-template-kaisa-ppt
 metadata:
-  version: "4.1"
+  version: "4.3"
 description: 按佳兆业原生公司模板策划、制作和审改可编辑 PPT 与 A4 宋体 Word 一页纸。用于用户指定佳兆业汇报、公司固定模板或本技能的任务。
 ---
 
@@ -24,7 +24,7 @@ description: 按佳兆业原生公司模板策划、制作和审改可编辑 PPT
 ## 二、起稿模板与脚本工具
 
 - **PPT 起稿（优先干净壳）**：
-  - 默认标准橙色汇报直接从干净母版壳 [reference-shell.pptx](assets/reference-shell.pptx)（1.4 MB，已剥离旧业务页与孤立媒体）起稿，视觉版式对照 [标准橙色原稿](assets/reference.pptx)。
+  - 默认标准橙色汇报直接从干净母版壳 [reference-shell.pptx](assets/reference-shell.pptx)（1.8 MB，**标准橙色封面/封底 + 佳兆业暖橙黄渐变底图内页**，已剥离旧业务页与孤立媒体）起稿；内页底图资产见 [body-bg-warm-yellow.png](assets/body-bg-warm-yellow.png)，**不再使用纯白底内页**（除非用户明确要求白底）。视觉版式对照 [标准橙色原稿](assets/reference.pptx)。
   - 若需基于用户指定的公司旧稿或另两套模板（橙黄色/红色封面）新建，先用 [init_deck.py](scripts/init_deck.py) 抽出干净工作壳，杜绝旧图与旧文案残留：
     ```bash
     python3 scripts/init_deck.py "assets/reference.pptx" "/输出路径/工作壳.pptx"
@@ -38,9 +38,9 @@ description: 按佳兆业原生公司模板策划、制作和审改可编辑 PPT
 - **标题与概论双轨**：
   - 事实/排期页用简洁业务短题 + 客观概论；
   - **高层审议/定价/定位/复盘页**优先采用**「小字眉题（模块）＋大字结论主标题（判断）」**，导语按**「核心结论 ＋ 量化依据 ＋ 经营含义（So What）」**一句话打穿（须严格有据，不补造因果）。表头、图例和图注保留单位、期间、范围与示意属性。
-- **商业化高级排版与组件**：**禁止整页只放光秃秃的大表，也禁止廉价圆角卡片墙**。宽表须配顶部 2–3 格大字 KPI 指标带或右侧差异批注栏；多用占比进度条、阶梯价差视图、双向因果映射、转化漏斗、四线时间轴与满高图文分屏。地产高频页型（货盘定价价差、竞品多维对标、推售转化漏斗、营销总排期）按 [版式与用色](references/design.md) 执行。
+- **商业化高级排版与组件**：**禁止整页只放光秃秃的大表，也禁止廉价圆角卡片墙**。宽表须配顶部 2–3 格大字 KPI 指标带或右侧差异批注栏；多用占比进度条、阶梯价差视图、双向因果映射、转化漏斗、四线时间轴与满高图文分屏。地产高频页型（市场与竞品四页变奏、货盘定价价差、推售转化漏斗、营销总排期）按 [版式与用色](references/design.md) 与 [市场与竞品标准版式](references/market-and-competitor-layouts.md) 执行。
 - **真实图纸优先与字体洁净**：区位、控规、总平、户型与公服页优先采用政府公示原件 PDF、项目官方图纸或高清航拍实景裁切标注，严禁用手绘方块示意图敷衍。PPT 全稿只用单一无衬线主字体（跨 Mac/Windows 汇报默认微软雅黑，纯本机展示可用苹方），严禁新宋体进 PPT 正文。
-- **用色与洁净**：标准橙色常规页白底配佳兆业橙与局部浅橙；公司专项用黑字、红重点与少量深蓝辅助。正式页默认不设页底来源、核验、制作说明小字，也不固定加总结栏；来源路径、核查过程和工作痕迹留在工作底稿。
+- **用色与洁净**：标准橙色常规页**默认采用暖橙黄渐变底图（`assets/body-bg-warm-yellow.png`，已内置于 `reference-shell.pptx` 内页版式，不再使用纯白底）**，配深炭黑正文（`#1F1F1F`）、佳兆业橙（`#EE7700`）与局部浅橙/暖白组件；图表与表格保持透明无底色，透出暖黄底图质感；公司专项用黑字、红重点与少量深蓝辅助。正式页默认不设页底来源、核验、制作说明小字，也不固定加总结栏；来源路径、核查过程和工作痕迹留在工作底稿。
 
 ## 四、交付前自动化体检与渲染复核
 
@@ -66,7 +66,7 @@ description: 按佳兆业原生公司模板策划、制作和审改可编辑 PPT
 | 明确读者、汇报目的与整稿结构 | [读者与用途](references/report-options.md) · [从议题起稿](references/brief-to-report.md) · [汇报逻辑与结构](references/reporting-logic.md) |
 | 营销推广、经营决策与因果核查 | [经营决策与营销推广](references/decision-and-marketing-brief.md) |
 | 首尾页规范、三套固定模板与署名排版 | [固定模板清单](references/fixed-templates.md) |
-| 配色、字体字号、表格图表、排期与连续页编排 | [版式与用色](references/design.md) · [构图与业务配图](references/composition-detail.md) · [信息密度](references/company-report-density.md) |
+| 配色、字体字号、表格图表、排期与连续页编排 | [版式与用色](references/design.md) · [市场与竞品标准版式](references/market-and-competitor-layouts.md) · [构图与业务配图](references/composition-detail.md) · [信息密度](references/company-report-density.md) |
 | Word 一页纸版式、Mac 宋体渲染排错 | [一页纸写法与版式](references/one-page.md) |
 | 文案去套话与标题打磨 | [写作示例](references/writing.md) |
 | 局部改稿、批注处理与成品三遍验收 | [批注与局部修订](references/revision-lessons.md) · [成品验收](references/review.md) |

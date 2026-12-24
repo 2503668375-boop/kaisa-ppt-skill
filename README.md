@@ -1,8 +1,8 @@
 # 佳兆业通用汇报
 
-用佳兆业公司模板制作**可编辑 PowerPoint** 和**一张 A4 宋体简报**。适用于各业务板块和职能条线。当前发布版本 **v4.1**，提供 **1.4 MB 干净标准橙色母版壳**与一键抽壳脚本（`init_deck.py`）、首尾页与页码核对脚本（`check_bookends.py`，支持跳过章节过渡页）、全稿自动体检脚本（`check_deck.py`），以及 Mac 导出 A4 一页纸的宋体字体配置。
+用佳兆业公司模板制作**可编辑 PowerPoint** 和**一张 A4 宋体简报**。适用于各业务板块和职能条线。当前发布版本 **v4.3**，默认采用**标准橙色首尾 + 佳兆业暖橙黄渐变底图内页**（**1.8 MB 干净母版壳**），附一键抽壳脚本（`init_deck.py`）、首尾页与页码核对脚本（`check_bookends.py`，支持跳过章节过渡页）、全稿自动体检脚本（`check_deck.py`），以及 Mac 导出 A4 一页纸的宋体字体配置。
 
-本版重点强化了商业视觉与高层决策表达：明确**宽表不裸奔**与六类佳兆业橙高阶商业组件，补齐地产高频王牌页型与官方真实图纸铁律；升级**小字眉题＋大字结论主标题**双轨与两档页首概论，新增营销/定价五场景三档改写对照表；审稿前默认仅交付可编辑 `.pptx` / `.docx`，清理 30 余项冗余文件后体积精简近半。
+本版重点升级视觉底图与地产市场/竞品标准版式：① 内页默认切换为佳兆业暖橙黄渐变底图（`body-bg-warm-yellow.png`，图表与表格保持透明透出质感，不再用纯白底）；② 新增**市场现状与核心竞品四页变奏范式**（`references/market-and-competitor-layouts.md`：宏微双图同框、真实卫星底图环绕多盘、横幅三图与左拼三图深拆、双轴供销价防坑铁律）。延续 v4.1 的宽表不裸奔、六类高阶商业组件、官方真实图纸优先及审稿前仅交付可编辑 `.pptx` / `.docx` 规范。
 
 ## 下载与安装
 
@@ -19,7 +19,7 @@
 <details>
 <summary>需要手动安装时</summary>
 
-[下载 v4.1 已发布技能包（ZIP）](https://github.com/2503668375-boop/kaisa-ppt-skill/releases/download/v4.1/artifact-template-kaisa-ppt-v4.1.zip)。按所用工具的说明安装：[WorkBuddy 本地技能包](https://www.codebuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Skills-Market) · [Codex 个人技能目录](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills)。
+[下载 v4.3 已发布技能包（ZIP）](https://github.com/2503668375-boop/kaisa-ppt-skill/releases/download/v4.3/artifact-template-kaisa-ppt-v4.3.zip)。按所用工具的说明安装：[WorkBuddy 本地技能包](https://www.codebuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Skills-Market) · [Codex 个人技能目录](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills)。
 
 </details>
 

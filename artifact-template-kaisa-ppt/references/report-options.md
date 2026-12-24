@@ -4,7 +4,7 @@
 
 | 选项 | 原生参考 | 封面预览 | 使用方式 |
 |---|---|---|---|
-| 标准橙色版 | `assets/reference.pptx` | `assets/preview.png` | 默认，保留橙色首尾与白底内页。正文用黑色，公司专项以红色强调关键判断与数字，常规汇报用品牌橙强调，深蓝只作辅助。 |
+| 标准橙色版（默认） | `assets/reference-shell.pptx` / `assets/reference.pptx` | `assets/preview.png` | 默认起稿：标准橙色首尾 + **佳兆业暖橙黄渐变底图内页**（不再用纯白底）。正文用深黑/炭灰，常规汇报用品牌橙强调，公司专项以红色强调关键判断与数字，深蓝只作辅助。 |
 | 原汇报橙黄版 | `assets/reference-yellow-report.pptx` | `assets/preview-yellow-report.png` | 用户指定原稿或截图对应时使用；继承封面、页眉、横线与标识 |
 | 红色封面版 | `assets/reference-red-cover.pptx` | `assets/preview-red-cover.png` | 红色品牌封面，内页白底、暖灰和克制红色强调 |
 

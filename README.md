@@ -1,8 +1,8 @@
 # 佳兆业通用汇报
 
-用佳兆业公司模板制作**可编辑 PowerPoint** 和**一张 A4 宋体简报**。深度适配地产营销/定价/定位及集团各条线经营汇报。当前发布版本 **v4.5**，默认采用**标准橙色首尾 + 佳兆业暖橙黄渐变底图内页**（**1.8 MB 干净母版壳**），附一键抽壳脚本（`init_deck.py`）、首尾页与页码核对脚本（`check_bookends.py`，支持跳过章节过渡页）、全稿自动体检脚本（`check_deck.py`），以及 Mac 导出 A4 一页纸的宋体字体配置。
+用佳兆业公司模板制作**可编辑 PowerPoint**、**一张 A4 宋体简报**、**多线月份时间轴排期**及 **40–120 页 HTML+PPTX 长卷双交付**。深度适配地产营销/定价/定位及集团各条线经营汇报。当前发布版本 **v4.6**，默认采用**标准橙色首尾 + 佳兆业暖橙黄渐变底图内页**（**1.8 MB 干净母版壳**），附一键抽壳脚本（`init_deck.py`）、首尾页与页码核对脚本（`check_bookends.py`，支持跳过章节过渡页）、全稿自动体检脚本（`check_deck.py`），以及 Mac 导出 A4 一页纸的宋体字体配置。
 
-本版重点升级**PPT 排版去 AI 味、图文并茂硬标准**与**地产操盘汇报规范**：① 确立**反 AI 排版五禁与图文承载率 ≥ 85% 硬指标**（[版式与反 AI 排版规范](artifact-template-kaisa-ppt/references/design.md)）——严禁纯文字砌墙页、网页风圆角卡片墙、CSS 左粗竖条色块、Emoji 装饰与连续同构分栏，空间与现场议题强制采用真实图纸/实拍/原生图表主证；② 新增 [地产营销、定价与定位操盘规范](artifact-template-kaisa-ppt/references/real-estate-playbook.md)，固化开盘定价十步骨架、双场景定价口径（内部 PPT 算实收底账 vs OA 签呈报备案均价）、竞品三层去水分穿透（官宣/实认/网签）、冻资挤马甲与房源落位推导；③ 升级 [文字表达与去 AI 味规范](artifact-template-kaisa-ppt/references/writing.md) 与 `check_deck.py`，砍掉自我解释型废话导语、锚定地产专业术语，自动拦截 Emoji、纯文字砌墙、圆角卡片墙、指标冒号后漏填数值、AI 黑话/售楼书串台词、KPI 碎单位框及超重未压缩原图。延续暖橙黄渐变底图与[市场竞品四页变奏标准版式](artifact-template-kaisa-ppt/references/market-and-competitor-layouts.md)。
+本版在 v4.5 去 AI 排版五禁与地产操盘专章基础上，**整合收编长卷双交付与多线时间轴模板**：① 新增 [长卷双交付规范](artifact-template-kaisa-ppt/references/dual-delivery-html-pptx.md)（HTML 放映级长卷 + 双轨 PPTX + Playwright 逐页溢出验收）；② 内置多线月份时间轴 HTML 网格模板（`assets/timeline-grid-template.html`）并与佳兆业暖黄 PPTX 排期组件打通；③ 延续反 AI 排版五禁、图文承载率 ≥ 85%、[地产操盘汇报规范](artifact-template-kaisa-ppt/references/real-estate-playbook.md) 及 `check_deck.py` 全稿黑话/漏填/纯文字墙自动体检。
 
 ## 下载与安装
 
@@ -19,7 +19,7 @@
 <details>
 <summary>需要手动安装时</summary>
 
-[下载 v4.5 已发布技能包（ZIP）](https://github.com/2503668375-boop/kaisa-ppt-skill/releases/download/v4.5/artifact-template-kaisa-ppt-v4.5.zip)。按所用工具的说明安装：[WorkBuddy 本地技能包](https://www.codebuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Skills-Market) · [Codex 个人技能目录](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills)。
+[下载 v4.6 已发布技能包（ZIP）](https://github.com/2503668375-boop/kaisa-ppt-skill/releases/download/v4.6/artifact-template-kaisa-ppt-v4.6.zip)。按所用工具的说明安装：[WorkBuddy 本地技能包](https://www.codebuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Skills-Market) · [Codex 个人技能目录](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills)。
 
 </details>
 

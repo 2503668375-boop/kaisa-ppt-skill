@@ -1,15 +1,15 @@
 ---
 name: artifact-template-kaisa-ppt
 metadata:
-  version: "4.5"
-description: 按佳兆业原生公司模板策划、制作和审改地产营销/定价/定位及集团经营汇报（可编辑 PPT 与 A4 宋体 Word 一页纸）。用于用户指定佳兆业汇报、公司固定模板或本技能的任务。
+  version: "4.6"
+description: 佳兆业及地产专业汇报总入口：按佳兆业原生暖黄母版制作可编辑 PPT、A4 宋体 Word 一页纸、多线月份时间轴排期，以及 40–120 页 HTML+PPTX 长卷双交付与逐页视觉验收。用于佳兆业汇报、地产营销/定价/定位 PPT、多线营销节点总排期或 HTML+PPTX 双交付任务。
 ---
 
 # 佳兆业专业汇报
 
 ## 适用边界与地产核心口径
 
-- **本技能负责**：使用佳兆业固定母版制作或审改可编辑 `.pptx` 汇报与紧凑 A4 宋体 `.docx` 一页纸；跨月多线排期优先复用内置 [营销节点总排期示例](assets/marketing-schedule-overview.pptx)。
+- **本技能负责**：① 使用佳兆业固定暖黄母版制作或审改可编辑 `.pptx` 汇报与紧凑 A4 宋体 `.docx` 一页纸；② 跨月多线营销节点总排期（PPTX 原生优先复用 [marketing-schedule-overview.pptx](assets/marketing-schedule-overview.pptx)，HTML 网格排期复用 [timeline-grid-template.html](assets/timeline-grid-template.html)）；③ 40–120 页定制前策/故事线长卷的「HTML 放映版 + 双轨 PPTX」双交付与 Playwright 逐页截图视觉验收（见 [长卷双交付规范](references/dual-delivery-html-pptx.md)）。
 - **住宅定价双场景口径（严禁混用）**：
   - **OA 立项 / 政府备案 / 定价签呈文字**：只以**备案均价与总备案货值**为口径，不体现具体折扣和一房一价；
   - **内部高层《开盘定价及推售汇报 PPT》**：必须算清经营底账——列明`备案均价`、`综合折扣体系拆解（登记/冻资/按时签约折上折及高区引导折扣）`、`折后实收均价`、`折后实收总货值`，以及`较首开前测算版/前期已售楼栋的实收单价与货值增减额`（须注明是否含顶复/底复）。楼层价差表一律**按楼层从高到低**排列，关键景观/遮挡跳差节点明确标出，改后必复核底均价、备案均价与总货值。
@@ -55,6 +55,7 @@ description: 按佳兆业原生公司模板策划、制作和审改地产营销/
 
 | 场景 | 查阅文档 |
 |---|---|
+| **40–120 页前策/故事线 HTML+PPTX 长卷双交付与逐页验收** | [长卷双交付规范](references/dual-delivery-html-pptx.md) |
 | **地产开盘定价、推售策略、客储落位与前策定位全套骨架** | [地产操盘汇报规范](references/real-estate-playbook.md) · [市场与竞品四页变奏](references/market-and-competitor-layouts.md) |
 | **去 AI 味、禁售楼书串台与地产操盘改写对照** | [文字表达与去 AI 味](references/writing.md) |
 | 明确读者、汇报目的与整稿论证逻辑 | [读者与用途](references/report-options.md) · [从议题起稿](references/brief-to-report.md) · [汇报逻辑与结构](references/reporting-logic.md) · [经营决策与营销立项](references/decision-and-marketing-brief.md) |

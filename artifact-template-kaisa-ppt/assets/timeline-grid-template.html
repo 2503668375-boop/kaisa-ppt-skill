@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>营销节点总览：多线时间轴模板</title>
+<style>
+  body { margin: 0; padding: 24px; background: #f5f5f5; font-family: "PingFang SC", "Microsoft YaHei", sans-serif; }
+  .slide { width: 980px; max-width: 100%; margin: 0 auto; background: #FBF0E4; border: 1px solid #E8D5BF; border-radius: 10px; overflow: hidden; }
+  .titlebar { background: #F07E1A; color: #fff; padding: 10px 20px; display: flex; justify-content: space-between; align-items: center; }
+  .titlebar .t { font-size: 17px; font-weight: 600; }
+  .titlebar .logo { text-align: right; line-height: 1.15; }
+  .titlebar .logo .en { font-size: 14px; font-weight: 600; font-style: italic; }
+  .titlebar .logo .cn { font-size: 11px; letter-spacing: 2px; }
+  .body { padding: 14px 20px 20px; }
+  .lead { color: #C00000; font-size: 13.5px; font-weight: 600; text-align: center; margin-bottom: 16px; }
+  .grid { display: grid; grid-template-columns: 96px repeat(6, 1fr); }
+  .rowlabel { display: flex; align-items: center; }
+  .rowlabel > div { border: 1.5px solid #555; border-radius: 6px; padding: 5px 12px; font-size: 13.5px; font-weight: 600; color: #222; background: #fff; }
+  .sep { grid-column: 1 / 8; border-top: 1px dashed #DDBB95; margin: 12px 0; }
+  .axis { grid-column: 2 / 8; position: relative; height: 40px; }
+  .axis .line { position: absolute; left: 0; right: 6px; top: 29px; height: 2px; background: #F07E1A; }
+  .axis .arrowhead { position: absolute; right: 0; top: 24.5px; width: 0; height: 0; border-top: 5.5px solid transparent; border-bottom: 5.5px solid transparent; border-left: 9px solid #F07E1A; }
+  .axis .month { position: absolute; width: 16.666%; text-align: center; top: 0; font-size: 15px; font-weight: 600; color: #E9531D; }
+  .axis .dot { position: absolute; left: 50%; top: 24px; transform: translateX(-50%); width: 12px; height: 12px; border-radius: 50%; background: #E9531D; border: 2px solid #fff; }
+  .milestones { grid-column: 2 / 8; display: grid; grid-template-columns: repeat(6, 1fr); align-items: center; }
+  .tag { justify-self: center; border: 1.5px solid #E9531D; border-radius: 4px; padding: 4px 10px; font-size: 13px; font-weight: 600; color: #E9531D; background: #fff; }
+  .tag.solid { color: #fff; background: #F07E1A; padding: 4px 14px; text-align: center; line-height: 1.4; }
+  .promo { grid-column: 2 / 8; background: #FBE3C4; padding: 10px 16px; font-size: 13px; font-weight: 600; color: #1a1a1a; line-height: 1.8; }
+  .acts { grid-column: 2 / 8; display: grid; grid-template-columns: repeat(6, 1fr); gap: 0 10px; }
+  .act { text-align: center; }
+  .act .h { color: #C00000; font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+  .act .d { font-size: 12px; color: #444; line-height: 1.55; }
+  .bullets { grid-column: 2 / 8; font-size: 13px; color: #1a1a1a; line-height: 1.75; }
+  .bullets .b { margin-bottom: 4px; }
+  .bullets .mk { color: #E9531D; }
+</style>
+</head>
+<body>
+<div class="slide">
+  <div class="titlebar">
+    <div class="t">营销节点总览：7—12月四线并进，11月下旬开盘</div>
+    <div class="logo"><div class="en">kaisa</div><div class="cn">佳兆业</div></div>
+  </div>
+  <div class="body">
+    <div class="lead">推广、节点、活动、拓客四线并进：10月样板开放启动认筹筹资，11月中旬发布会集中引爆声量，11月下旬开盘集中转化</div>
+    <div class="grid">
+      <div style="display:flex; align-items:center; font-size:14px; font-weight:600; color:#333;">2026年</div>
+      <div class="axis">
+        <div class="line"></div>
+        <div class="arrowhead"></div>
+        <div class="month" style="left:0;">7月<div class="dot"></div></div>
+        <div class="month" style="left:16.666%;">8月<div class="dot"></div></div>
+        <div class="month" style="left:33.333%;">9月<div class="dot"></div></div>
+        <div class="month" style="left:50%;">10月<div class="dot"></div></div>
+        <div class="month" style="left:66.666%;">11月<div class="dot"></div></div>
+        <div class="month" style="left:83.333%;">12月<div class="dot"></div></div>
+      </div>
+
+      <div class="rowlabel"><div>营销节点</div></div>
+      <div class="milestones">
+        <div class="tag" style="grid-column:2/3;">信悦湾艺术季</div>
+        <div class="tag" style="grid-column:3/4;">信悦湾冠军季</div>
+        <div class="tag solid" style="grid-column:5/7;">11月下旬<br>三单元开盘加推</div>
+      </div>
+      <div class="sep"></div>
+
+      <div class="rowlabel"><div>推广计划</div></div>
+      <div class="promo">
+        <div>传播主线：借510㎡楼王媒体宣传持续拉高项目调性，背书210㎡（211—218㎡）产品价值，带动加推去化</div>
+        <div>传播渠道：深圳主流媒体、全国跨界媒体、官方媒体、新媒体传播矩阵精准投放，放大全国影响力</div>
+      </div>
+      <div class="sep"></div>
+
+      <div class="rowlabel"><div>活动计划</div></div>
+      <div class="acts">
+        <div class="act" style="grid-column:1/3;">
+          <div class="h">艺术季系列活动</div>
+          <div class="d">（7.15艺术展开幕、8.1艺术沙龙、8.15茶文化沙龙）</div>
+        </div>
+        <div class="act" style="grid-column:3/5;">
+          <div class="h">冠军季系列活动</div>
+          <div class="d">（8.24帆船亲子户外、马术亲子户外沙龙）</div>
+        </div>
+        <div class="act" style="grid-column:5/7;">
+          <div class="h">三单元加推</div>
+          <div class="d">（海上游轮音乐会、实地样板房开放活动、三单元开盘加推活动）</div>
+        </div>
+        <div class="act" style="grid-column:7/8;">
+          <div class="h">12月持销暖场</div>
+          <div class="d">（中信美体佳新书签售会、时尚晚宴、歌剧私享晚会）</div>
+        </div>
+      </div>
+      <div class="sep"></div>
+
+      <div class="rowlabel"><div>客户拓展</div></div>
+      <div class="bullets">
+        <div class="b"><span class="mk">◆</span> <b>关键人：</b>充分发动关键人推荐力度，联合全国具备资源的关键人渠道进行客户发动</div>
+        <div class="b"><span class="mk">◆</span> <b>老业主：</b>持续组织老业主圈层活动，释放老带新政策，激发老业主的积极性，建立业主与项目的黏性以及口碑</div>
+        <div class="b"><span class="mk">◆</span> <b>圈层拓客：</b>协同内部资源拓客（银行、证券、保险等），组织带圈层资源的客户活动，例如高尔夫球会、商会等机构</div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

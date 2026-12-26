@@ -1,4 +1,4 @@
-"""佳兆业汇报 PPTX 全稿自动体检脚本：检查占位字、旧模板残留、违禁小字、隐藏页、备注、字体混用与过小字号。"""
+"""佳兆业汇报 PPTX 全稿自动体检脚本：检查占位字、字段冒号漏填、AI 黑话/售楼书串台词、旧模板残留、违禁小字、隐藏页、备注、碎单位框、超重图片与字体字号。"""
 from __future__ import annotations
 
 import argparse
@@ -22,6 +22,33 @@ INTERNAL_LEAK_PATTERNS = [
     ('内部工具/抓取痕迹', re.compile(r'从金山导出|金山文档导出|工作底稿|核验过程|ChatGPT|Claude|Antigravity', re.IGNORECASE)),
     ('页底来源/核验备注', re.compile(r'(?:数据|资料)?来源[:：]|注[:：].*(?:核验|口径说明|内部参考)')),
 ]
+
+AI_STYLE_PATTERNS = [
+    (
+        'AI 咨询黑话/空泛套词',
+        re.compile(
+            r'赋能|抓手|闭环|势能|心智|底层逻辑|组合拳|颗粒度|同频共振|相互咬合|交叉收敛|全维度|多措并举|降维打击|量价齐升|价值释放'
+        ),
+    ),
+    (
+        'AI 元话语/机械翻转句式',
+        re.compile(
+            r'本文将|本页主要|本页旨在|综上所述|值得注意的是|由此可见|下面从.{1,6}维度|不是[^，。；\n]{1,18}而是'
+        ),
+    ),
+]
+
+BROCHURE_HYPE_PATTERN = re.compile(
+    r'私邸|顶奢|臻稀|绝版|传世大宅|奢阔|当红不让|引爆全城|一席争藏|塔尖人群|尊崇备至|沉浸式'
+)
+QUOTED_TITLE_PATTERN = re.compile(r'《[^》]{1,40}》')
+
+METRIC_EMPTY_COLON_PATTERN = re.compile(
+    r'^[^\n。；！？]{1,24}(?:均价|单价|总价|价格|流速|去化率?|备案率?|货值|面积|套数|折扣|周期|预算|金额|占比)[:：]\s*$'
+)
+NEXT_KEY_COLON_PATTERN = re.compile(r'^[^：:\n]{2,20}[:：]')
+BARE_UNIT_PATTERN = re.compile(r'^(?:万套|万/㎡|万元/㎡|元/㎡|亿元|万元|套|组|个月|%)$')
+EMOJI_PATTERN = re.compile(r'[\U0001F300-\U0001FAFF\u2600-\u27BF]')
 
 AI_NOTE_PATTERN = re.compile(r'AI\s*生成', re.IGNORECASE)
 
@@ -50,6 +77,35 @@ def extract_slide_text(root: ET.Element) -> str:
     return '\n'.join(lines)
 
 
+def find_empty_metric_fields(root: ET.Element) -> list[str]:
+    """Detect lines like '2026年12月均价：' where the value after the colon was left blank."""
+    hits: list[str] = []
+    containers = list(root.findall('.//' + P + 'sp')) + list(root.findall('.//' + A + 'tc'))
+    for node in containers:
+        paras = [
+            ''.join(t.text or '' for t in p.iter(A + 't')).strip()
+            for p in node.findall('.//' + A + 'p')
+        ]
+        paras = [line for line in paras if line]
+        for idx, line in enumerate(paras):
+            if METRIC_EMPTY_COLON_PATTERN.match(line):
+                is_last = idx == len(paras) - 1
+                next_is_key = (not is_last) and bool(NEXT_KEY_COLON_PATTERN.match(paras[idx + 1]))
+                if is_last or next_is_key:
+                    hits.append(line)
+    return sorted(set(hits))
+
+
+def find_detached_unit_boxes(root: ET.Element) -> list[str]:
+    """Detect tiny standalone unit textboxes (e.g. '万套', '万/㎡') stacked over numbers."""
+    units: list[str] = []
+    for sp in root.findall('.//' + P + 'sp'):
+        txt = ''.join(t.text or '' for t in sp.iter(A + 't')).strip()
+        if txt and BARE_UNIT_PATTERN.match(txt):
+            units.append(txt)
+    return units
+
+
 def extract_template_cover_terms(template_path: Path) -> list[str]:
     """Extract non-trivial title lines from a template's first slide to catch stale cover text."""
     terms: list[str] = []
@@ -68,15 +124,22 @@ def extract_template_cover_terms(template_path: Path) -> list[str]:
     return terms
 
 
-def inspect_deck(pptx_path: Path, min_font_pt: float = 8.5, extra_old_terms: list[str] | None = None,
-                 allow_sources: bool = False) -> tuple[list[str], list[str], dict]:
+def inspect_deck(
+    pptx_path: Path,
+    min_font_pt: float = 8.5,
+    extra_old_terms: list[str] | None = None,
+    allow_sources: bool = False,
+    skip_style_check: bool = False,
+) -> tuple[list[str], list[str], dict]:
     errors: list[str] = []
     warnings: list[str] = []
     ea_fonts: Counter[str] = Counter()
 
     size_mb = pptx_path.stat().st_size / 1024 / 1024
-    if size_mb > 15.0:
-        warnings.append(f'文件体积较大（{size_mb:.2f} MB），请确认是否残留未压缩图片或旧模板孤立媒体（可用 scripts/init_deck.py 起稿）。')
+    if size_mb > 25.0:
+        warnings.append(
+            f'文件体积偏大（{size_mb:.2f} MB > 25 MB），建议入稿前将高清大图缩放至长边 1920–2400px 并适度压缩，或用 scripts/init_deck.py 清理旧模板孤立媒体。'
+        )
 
     extra_pattern = None
     if extra_old_terms:
@@ -91,9 +154,35 @@ def inspect_deck(pptx_path: Path, min_font_pt: float = 8.5, extra_old_terms: lis
         pages = [pres_rels[e.get(R + 'id')][1] for e in sld_ids] if sld_ids is not None else []
         media_files = [n for n in book.namelist() if n.startswith('ppt/media/')]
 
+        # Heavy single-media check (> 3.5 MB uncompressed)
+        heavy_media = []
+        for m in media_files:
+            m_mb = book.getinfo(m).file_size / 1024 / 1024
+            if m_mb > 3.5:
+                heavy_media.append((m_mb, posixpath.basename(m)))
+        if heavy_media:
+            heavy_media.sort(reverse=True)
+            top_desc = '、'.join(f'{name}({mb:.1f}MB)' for mb, name in heavy_media[:3])
+            warnings.append(
+                f'包内存在 {len(heavy_media)} 个超 3.5MB 的未压缩媒体（{top_desc}），易导致飞书/微信/OA 传输卡顿。'
+            )
+
+        body_slide_count = 0
+        visual_slide_count = 0
+        prev_text_only_slide: int | None = None
+
         for idx, part in enumerate(pages, start=1):
             root = ET.fromstring(book.read(part))
             slide_rels = links(book, part)
+            is_bookend = idx in (1, len(pages))
+
+            # Count visual evidence objects on this slide (images, tables, charts)
+            has_table = root.find('.//' + A + 'tbl') is not None
+            has_chart = any('chart' in kind.lower() for kind, _ in slide_rels.values())
+            has_image = (root.find('.//' + P + 'pic') is not None) or any(
+                kind == 'image' for kind, _ in slide_rels.values()
+            )
+            has_visual = has_table or has_chart or has_image
 
             # 1. Hidden slide check
             if root.get('show', '1') in ('0', 'false'):
@@ -103,7 +192,6 @@ def inspect_deck(pptx_path: Path, min_font_pt: float = 8.5, extra_old_terms: lis
             for kind, dest in slide_rels.values():
                 if kind == 'notesSlide' and dest in book.namelist():
                     nroot = ET.fromstring(book.read(dest))
-                    # Ignore pure slide number placeholder in notes
                     note_texts = []
                     for sp in nroot.iter(P + 'sp'):
                         ph = sp.find(P + 'nvSpPr/' + P + 'nvPr/' + P + 'ph')
@@ -116,12 +204,18 @@ def inspect_deck(pptx_path: Path, min_font_pt: float = 8.5, extra_old_terms: lis
                         snippet = ' / '.join(note_texts)[:60]
                         warnings.append(f'第 {idx} 页存在讲者备注残留：「{snippet}」')
 
-            # 3. Text pattern checks
+            # 3. Text pattern & empty-metric-field checks
             full_text = extract_slide_text(root)
             for label, pat in PLACEHOLDER_PATTERNS:
                 matches = sorted(set(pat.findall(full_text)))
                 if matches:
                     errors.append(f'第 {idx} 页发现{label}：{", ".join(matches)}')
+
+            empty_fields = find_empty_metric_fields(root)
+            if empty_fields:
+                errors.append(
+                    f'第 {idx} 页发现指标冒号后疑似漏填数值：{", ".join(f"「{x}」" for x in empty_fields)}（无成交请写明“无成交”及参考均价）'
+                )
 
             if extra_pattern:
                 matches = sorted(set(extra_pattern.findall(full_text)))
@@ -138,7 +232,70 @@ def inspect_deck(pptx_path: Path, min_font_pt: float = 8.5, extra_old_terms: lis
             if AI_NOTE_PATTERN.search(full_text):
                 warnings.append(f'第 {idx} 页包含「AI生成」字样，请确认仅为合规的方案示意图标注，而非工具痕迹。')
 
-            # 4. Font family & tiny font size checks
+            # 3b. Emoji zero-tolerance check in formal reports
+            emoji_hits = sorted(set(EMOJI_PATTERN.findall(full_text)))
+            if emoji_hits:
+                errors.append(
+                    f'第 {idx} 页发现 Emoji 图标（{"".join(emoji_hits)}），正式地产/集团汇报严禁使用 Emoji 装饰。'
+                )
+
+            # 3c. Visual richness & anti-AI card-wall layout check on body slides
+            compact_len = len(re.sub(r'\s+', '', full_text))
+            is_section_divider = (not is_bookend) and compact_len <= 35
+            if not is_bookend and not is_section_divider:
+                body_slide_count += 1
+                if has_visual:
+                    visual_slide_count += 1
+                    prev_text_only_slide = None
+                else:
+                    if compact_len >= 90:
+                        warnings.append(
+                            f'第 {idx} 页为纯文字排版（约 {compact_len} 字，无图片/图纸/表格/原生图表），建议补充真实图纸、实拍或数据图表做到图文并茂。'
+                        )
+                    if prev_text_only_slide is not None:
+                        warnings.append(
+                            f'第 {prev_text_only_slide}、{idx} 页连续两页无图无表无图表，存在“纯文字砌墙”AI 排版风险。'
+                        )
+                    prev_text_only_slide = idx
+
+                # Detect heavy rounded-rectangle card-wall when there is no map/image/chart/table
+                if not has_visual:
+                    filled_round_rects = 0
+                    for sp in root.findall('.//' + P + 'sp'):
+                        prst = sp.find(P + 'spPr/' + A + 'prstGeom')
+                        has_fill = sp.find(P + 'spPr/' + A + 'solidFill') is not None
+                        has_txt = bool(''.join(t.text or '' for t in sp.iter(A + 't')).strip())
+                        if prst is not None and prst.get('prst') == 'roundRect' and has_fill and has_txt:
+                            filled_round_rects += 1
+                    if filled_round_rects >= 6:
+                        warnings.append(
+                            f'第 {idx} 页无图表/图片却堆砌了 {filled_round_rects} 个带底色圆角卡片，请核查是否排成了“网页风 AI 圆角卡片墙”。'
+                        )
+
+            # 4. AI jargon & brochure hype check
+            if not skip_style_check:
+                for label, pat in AI_STYLE_PATTERNS:
+                    matches = sorted(set(pat.findall(full_text)))
+                    if matches:
+                        warnings.append(
+                            f'第 {idx} 页检出{label}（{", ".join(matches)}），建议改为具体量化指标、差额或落地动作。'
+                        )
+                unquoted_text = QUOTED_TITLE_PATTERN.sub('', full_text)
+                brochure_hits = sorted(set(BROCHURE_HYPE_PATTERN.findall(unquoted_text)))
+                if brochure_hits:
+                    warnings.append(
+                        f'第 {idx} 页疑似混入售楼书浮夸词（{", ".join(brochure_hits)}），内部经营/定价页建议还原为客观物理与交易指标。'
+                    )
+
+            # 5. Detached bare-unit textboxes check
+            detached_units = find_detached_unit_boxes(root)
+            if len(detached_units) >= 2:
+                sample_u = '、'.join(detached_units[:4])
+                warnings.append(
+                    f'第 {idx} 页检测到 {len(detached_units)} 个独立纯单位小文本框（{sample_u}），建议将 KPI 数字与单位合并至同一文本框混排字号，防止异机/WPS 错位。'
+                )
+
+            # 6. Font family & tiny font size checks
             small_runs = []
             for run in root.iter(A + 'r'):
                 txt = (run.findtext(A + 't') or '').strip()
@@ -161,7 +318,15 @@ def inspect_deck(pptx_path: Path, min_font_pt: float = 8.5, extra_old_terms: lis
                 more = f' 等 {len(small_runs)} 处' if len(small_runs) > 4 else ''
                 warnings.append(f'第 {idx} 页存在小于 {min_font_pt:g}pt 的小字：{sample}{more}')
 
-        # 5. Font consistency & serif-in-PPT check
+        # 7. Visual richness ratio across whole deck
+        if body_slide_count >= 4:
+            visual_ratio = visual_slide_count / body_slide_count
+            if visual_ratio < 0.80:
+                warnings.append(
+                    f'全稿正文图文/图表承载率偏低（{visual_slide_count}/{body_slide_count} 页 = {visual_ratio:.0%} < 80%），正式地产汇报须图文并茂，请补充真实图纸、实拍或数据图表。'
+                )
+
+        # 8. Font consistency & serif-in-PPT check
         if len(ea_fonts) > 2:
             top_fonts = ', '.join(f'{k}({v})' for k, v in ea_fonts.most_common(5))
             warnings.append(f'全稿显式指定的中文字体超过 2 种，可能存在字体混用：{top_fonts}')
@@ -185,6 +350,7 @@ def main():
     parser.add_argument('--template', help='可选：传入原模板路径（如 assets/reference.pptx），自动排查原封面旧题名残留')
     parser.add_argument('--old-terms', help='额外排查的旧项目名或旧日期，逗号分隔（如 "旧项目A,2025.08"）')
     parser.add_argument('--allow-sources', action='store_true', help='本次任务明确要求署引来源时，放行“来源：”字段')
+    parser.add_argument('--skip-style-check', action='store_true', help='对外广告创意提案稿需要保留宣传修辞时，跳过内部汇报黑话/售楼书词告警')
     parser.add_argument('--strict', action='store_true', help='将告警也视为失败（退出码非 0）')
     args = parser.parse_args()
 
@@ -196,6 +362,7 @@ def main():
         min_font_pt=args.min_font_pt,
         extra_old_terms=extra_terms or None,
         allow_sources=args.allow_sources,
+        skip_style_check=args.skip_style_check,
     )
 
     print(f'=== 全稿体检报告：{args.report} ===')
@@ -209,7 +376,7 @@ def main():
         for item in errors:
             print(f'  ✗ {item}')
     else:
-        print('\n[必须处理 - 0 项] 未发现占位字、旧模板残留、隐藏页或违禁内部痕迹。')
+        print('\n[必须处理 - 0 项] 未发现占位字、指标漏填、旧模板残留、隐藏页或违禁内部痕迹。')
 
     if warnings:
         print(f'\n[建议复核 - {len(warnings)} 项]')

@@ -1,8 +1,8 @@
 # 佳兆业通用汇报
 
-用佳兆业公司模板制作**可编辑 PowerPoint** 和**一张 A4 宋体简报**。适用于各业务板块和职能条线。当前发布版本 **v4.3**，默认采用**标准橙色首尾 + 佳兆业暖橙黄渐变底图内页**（**1.8 MB 干净母版壳**），附一键抽壳脚本（`init_deck.py`）、首尾页与页码核对脚本（`check_bookends.py`，支持跳过章节过渡页）、全稿自动体检脚本（`check_deck.py`），以及 Mac 导出 A4 一页纸的宋体字体配置。
+用佳兆业公司模板制作**可编辑 PowerPoint** 和**一张 A4 宋体简报**。深度适配地产营销/定价/定位及集团各条线经营汇报。当前发布版本 **v4.5**，默认采用**标准橙色首尾 + 佳兆业暖橙黄渐变底图内页**（**1.8 MB 干净母版壳**），附一键抽壳脚本（`init_deck.py`）、首尾页与页码核对脚本（`check_bookends.py`，支持跳过章节过渡页）、全稿自动体检脚本（`check_deck.py`），以及 Mac 导出 A4 一页纸的宋体字体配置。
 
-本版重点升级视觉底图与地产市场/竞品标准版式：① 内页默认切换为佳兆业暖橙黄渐变底图（`body-bg-warm-yellow.png`，图表与表格保持透明透出质感，不再用纯白底）；② 新增**市场现状与核心竞品四页变奏范式**（`references/market-and-competitor-layouts.md`：宏微双图同框、真实卫星底图环绕多盘、横幅三图与左拼三图深拆、双轴供销价防坑铁律）。延续 v4.1 的宽表不裸奔、六类高阶商业组件、官方真实图纸优先及审稿前仅交付可编辑 `.pptx` / `.docx` 规范。
+本版重点升级**PPT 排版去 AI 味、图文并茂硬标准**与**地产操盘汇报规范**：① 确立**反 AI 排版五禁与图文承载率 ≥ 85% 硬指标**（[版式与反 AI 排版规范](artifact-template-kaisa-ppt/references/design.md)）——严禁纯文字砌墙页、网页风圆角卡片墙、CSS 左粗竖条色块、Emoji 装饰与连续同构分栏，空间与现场议题强制采用真实图纸/实拍/原生图表主证；② 新增 [地产营销、定价与定位操盘规范](artifact-template-kaisa-ppt/references/real-estate-playbook.md)，固化开盘定价十步骨架、双场景定价口径（内部 PPT 算实收底账 vs OA 签呈报备案均价）、竞品三层去水分穿透（官宣/实认/网签）、冻资挤马甲与房源落位推导；③ 升级 [文字表达与去 AI 味规范](artifact-template-kaisa-ppt/references/writing.md) 与 `check_deck.py`，砍掉自我解释型废话导语、锚定地产专业术语，自动拦截 Emoji、纯文字砌墙、圆角卡片墙、指标冒号后漏填数值、AI 黑话/售楼书串台词、KPI 碎单位框及超重未压缩原图。延续暖橙黄渐变底图与[市场竞品四页变奏标准版式](artifact-template-kaisa-ppt/references/market-and-competitor-layouts.md)。
 
 ## 下载与安装
 
@@ -19,7 +19,7 @@
 <details>
 <summary>需要手动安装时</summary>
 
-[下载 v4.3 已发布技能包（ZIP）](https://github.com/2503668375-boop/kaisa-ppt-skill/releases/download/v4.3/artifact-template-kaisa-ppt-v4.3.zip)。按所用工具的说明安装：[WorkBuddy 本地技能包](https://www.codebuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Skills-Market) · [Codex 个人技能目录](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills)。
+[下载 v4.5 已发布技能包（ZIP）](https://github.com/2503668375-boop/kaisa-ppt-skill/releases/download/v4.5/artifact-template-kaisa-ppt-v4.5.zip)。按所用工具的说明安装：[WorkBuddy 本地技能包](https://www.codebuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Skills-Market) · [Codex 个人技能目录](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills)。
 
 </details>
 

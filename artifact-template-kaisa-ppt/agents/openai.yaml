@@ -1,7 +1,7 @@
 interface:
-  display_name: "佳兆业通用汇报"
-  short_description: "按佳兆业原生模板策划可编辑 PPT 和宋体一页纸，逐页核对文案、证据与排版"
+  display_name: "佳兆业专业汇报"
+  short_description: "按佳兆业原生暖黄母版策划地产营销/定价/定位及集团经营汇报 PPT 与宋体一页纸，去 AI 味、穿透业务底账"
   icon_large: "./assets/preview.png"
-  default_prompt: "使用 $artifact-template-kaisa-ppt，先明确给谁报、为何报、报什么、各页如何分配，再用公司固定模板成稿并检查实际页面。"
+  default_prompt: "使用 $artifact-template-kaisa-ppt，先明确汇报对象、核心判断与穿透口径，按佳兆业暖黄底母版和地产操盘规范成稿，清零 AI 黑话与售楼书串台词并完成全稿体检。"
 policy:
   allow_implicit_invocation: true
